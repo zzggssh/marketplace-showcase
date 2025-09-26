@@ -1,0 +1,46 @@
+.container {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.button {
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  border: 1px solid #d1d5db;
+  background-color: #fff;
+  color: #1f2937;
+  font-size: 0.9rem;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  white-space: nowrap;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.button:hover {
+  border-color: #111827;
+  background-color: #111827;
+  color: #ffffff;
+}
+
+.buttonActive {
+  background-color: #111827;
+  border-color: #111827;
+  color: #ffffff;
+}
+
+.scrollable {
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+@media (max-width: 768px) {
+  .container {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+  }
+}
+

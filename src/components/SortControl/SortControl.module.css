@@ -1,0 +1,74 @@
+.wrapper {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 1.5rem;
+}
+
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid #1f2937;
+  background-color: #ffffff;
+  font-size: 0.95rem;
+  color: #111827;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.trigger:hover {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+.menu {
+  position: fixed;
+  min-width: 220px;
+  background-color: #000000;
+  color: #f9fafb;
+  border-radius: 0.75rem;
+  box-shadow: 0 24px 48px rgba(15, 23, 42, 0.2);
+  padding: 0.5rem 0;
+  z-index: 1000;
+}
+
+.menuButton {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 0.75rem 1rem;
+  background: none;
+  border: none;
+  color: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.menuButton:hover,
+.menuButton:focus {
+  background-color: rgba(255, 255, 255, 0.08);
+  outline: none;
+}
+
+.menuButtonActive {
+  background-color: rgba(255, 255, 255, 0.16);
+}
+
+@media (max-width: 768px) {
+  .wrapper {
+    width: 100%;
+  }
+
+  .trigger {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .menu {
+    width: auto;
+  }
+}
+

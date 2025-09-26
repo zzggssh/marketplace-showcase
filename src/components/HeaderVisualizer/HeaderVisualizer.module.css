@@ -1,0 +1,129 @@
+.root {
+  position: relative;
+  width: 100%;
+  height: 100px;
+  overflow: hidden;
+  background-color: #000;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Основной плавный градиент: бело-черный перелив слева-направо */
+.waveA {
+  background: linear-gradient(90deg, #000 0%, #0a0a0a 40%, #eeeeee 50%, #0a0a0a 60%, #000 100%);
+  background-size: 200% 100%;
+  animation: slideA 21.333s linear infinite; /* ~0.15x */
+  opacity: 0.18;
+}
+
+/* Второй слой, в обратную сторону, создаёт «хаотичность» */
+.waveB {
+  background: linear-gradient(90deg, #ffffff 0%, #f3f3f3 45%, #0a0a0a 50%, #f3f3f3 55%, #ffffff 100%);
+  background-size: 180% 100%;
+  animation: slideB 16s linear infinite reverse; /* ~0.15x */
+  opacity: 0.12;
+  mix-blend-mode: screen;
+}
+
+/* Третий слой — тонкие полосы, даёт «игру на солнце» */
+.grain {
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.1) 0 2px,
+    rgba(0, 0, 0, 0.1) 2px 4px
+  );
+  background-size: 120% 100%;
+  animation: slideC 12s linear infinite; /* ~0.15x */
+  opacity: 0.08;
+}
+
+/* Анимированные подписи "zip" */
+.zip {
+  position: absolute;
+  z-index: 2;
+  top: var(--top, 50%);
+  left: var(--left, 50%);
+  transform: translate(-50%, -50%);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+  mix-blend-mode: difference;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.zipAnimated {
+  animation: zipCycle var(--dur, 6s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes zipCycle {
+  0% { opacity: 0; }
+  5% { opacity: 0; }
+  8% { opacity: 0.6; }
+  25% { opacity: 1; }
+  55% { opacity: 1; }
+  65% { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+.brand {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) skewX(-17deg);
+  font-family: 'Audiowide', 'Orbitron', system-ui, sans-serif; /* ближе к крипто-стилю */
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+  font-size: 30px;
+  -webkit-text-stroke: 0.8px #ffffff; /* +~10% к толщине */
+  paint-order: stroke fill;
+  mix-blend-mode: screen;
+}
+
+@keyframes flicker {
+  /* Медленное появление (~0.05x доли цикла) */
+  0% {
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.2, 0.0, 0.2, 1.0);
+  }
+  5% {
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.4, 0.0, 1.0, 1.0);
+  }
+  /* Быстрое исчезновение (~0.5x относительно появления) */
+  6.5% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes slideA {
+  0% { background-position: 0% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes slideB {
+  0% { background-position: 0% 0; }
+  100% { background-position: 180% 0; }
+}
+
+@keyframes slideC {
+  0% { background-position: 0% 0; }
+  100% { background-position: 120% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .waveA, .waveB, .grain { animation: none; }
+}
+
